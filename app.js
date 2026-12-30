@@ -45,7 +45,7 @@ function puterWhy(e){const c=codeOf(e);if(!c&&e?.type==='error')return'odd';
 async function viaPuter(sys,usr,on,signal){
  let p;try{
   p=await loadPuter();
-  if(!p.auth.isSignedIn()){$('state').textContent=t('first');await p.auth.signIn({attempt_temp_user_creation:true});if(signal.aborted)throw{};$('state').textContent=''}
+  if(!p.auth.isSignedIn()){$('state').textContent=t('first');await p.auth.signIn();if(signal.aborted)throw{};$('state').textContent=''}
   let text='';const s=await p.ai.chat([{role:'system',content:sys},{role:'user',content:usr}],{stream:true,signal,reasoning_effort:'low',...(PUTER_MODEL&&{model:PUTER_MODEL})});
   for await(const c of s){if(c.type==='error'||c.error)throw c;if(c.text&&(!c.type||c.type==='text')){text+=c.text;on(text)}}
   return text;
