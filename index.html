@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداة صياغة الأوامر</title>
+<meta name="description" content="تسألك أولًا إلى أين يتوجّه طلبك، ثم تعيد صياغته أمرًا واضحًا لأي أداة ذكاء اصطناعي. مجانية، بالعربية والإنجليزية.">
+<meta property="og:title" content="أداة صياغة الأوامر">
+<meta property="og:description" content="إلى أين يتوجّه طلبك؟ اختر الوجهة، واكتب طلبك بلهجتك، وخذ أمرًا واضحًا جاهزًا للنسخ.">
+<meta name="theme-color" content="#00694b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300694b'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M13 32 31 15v11h20v12H31v11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mada:wght@600..900&family=Overpass:wght@300..900&family=Readex+Pro:wght@300..700&display=swap">
+<style>
+:root{--sign:#00694b;--bg:#fff;--ink:#17191c;--mute:#555b61;--line:#cfd4d8;--soft:#f0f2f3;--road:#26282b;--go:#00694b;--bad:#b3261e;--temp:#ffc629;--post:#8d959c;
+--big:Overpass,Mada,system-ui,Tahoma,sans-serif;--text:Overpass,"Readex Pro",system-ui,Tahoma,sans-serif;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#141618;--ink:#f0f2f3;--mute:#a9b0b6;--line:#3b4045;--soft:#202327;--road:#33373b;--go:#7ad7b7;--bad:#ff9a92;--post:#5d646a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:350 17px/1.8 var(--text);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--temp);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+main,header{width:min(100% - 32px,1040px);margin-inline:auto}.on header{width:min(100% - 32px,720px)}.lane{max-width:720px;margin-inline:auto}
+h2{font:800 clamp(26px,6vw,34px)/1.4 var(--big)}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-block:18px 16px}
+header b{display:block;font:800 23px/1.35 var(--big)}header p{color:var(--mute);line-height:1.55}
+#ui{flex:none;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:9px;font-weight:600;line-height:1}
+
+/* اللوحة */
+.sign{background:var(--sign);color:#fff;border-radius:18px;padding:6px;view-transition-name:sign}
+.sign>div{border:3px solid #fff;border-radius:13px;padding:clamp(14px,3.6vw,34px) clamp(16px,4vw,40px) clamp(4px,1.6vw,16px)}
+h1{font:800 clamp(33px,8.6vw,66px)/1.25 var(--big);text-wrap:balance}
+.en{font:600 clamp(16px,3.4vw,25px)/1.4 var(--big);margin-bottom:clamp(12px,3vw,26px)}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));column-gap:clamp(28px,5vw,64px)}
+.ways button{display:flex;align-items:center;gap:12px;width:100%;min-height:53px;padding-block:5px;border-top:2.5px solid #fff;text-align:start}
+.ways b{font:800 clamp(22px,3.2vw,29px)/1.2 var(--big)}
+.ways i{margin-inline-start:auto;font:600 clamp(14.5px,2vw,18px)/1.2 var(--big)}
+.ways svg{flex:none;width:28px;height:28px;fill:#fff;transition:transform .18s}
+.ways u{flex:none;padding-inline-start:6px;font-size:16px;font-weight:500;text-underline-offset:5px;text-decoration-thickness:2px}
+html[dir=ltr] .ways svg{transform:scaleX(-1)}
+.ways button:hover svg{transform:translateX(-5px)}html[dir=ltr] .ways button:hover svg{transform:scaleX(-1) translateX(-5px)}
+.sign :focus-visible{outline-offset:-4px;box-shadow:none}
+.set{max-width:720px;margin-inline:auto}.set>div{padding-block:2px}.set .q,.set .ways button:not([aria-pressed=true]){display:none}.set .ways{grid-template-columns:1fr}.set .ways button{border:0;min-height:58px}
+.stand{position:relative;display:grid;place-items:center;padding-block:14px 30px;margin-bottom:44px}
+.stand::before,.stand::after{content:"";position:absolute;top:0;bottom:0;width:12px;background:linear-gradient(90deg,var(--post) 55%,color-mix(in srgb,var(--post),#000 22%) 55%)}
+.stand::before{inset-inline-start:max(12%,50% - 190px)}.stand::after{inset-inline-end:max(12%,50% - 190px)}
+.plate{position:relative;z-index:1;min-height:52px;width:88%;max-width:460px;padding:6px 18px;background:#fff;color:#17191c;border:3px solid #17191c;border-radius:10px;font:700 19px/1.4 var(--big)}
+
+/* الطلب */
+#form{padding-top:26px}
+.ask{margin-bottom:22px}.ask>p,.ask>label{display:block;font-weight:600;margin-bottom:8px}.ask small{font-size:15px;font-weight:350;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:4px 15px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:16px;line-height:1.4}
+.chips button:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--ink)}
+.chips [aria-pressed=true]{background:var(--sign);color:#fff;font-weight:600;box-shadow:none!important}
+.box{display:block;width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--ink);border-radius:11px;background:var(--bg)}
+.box::placeholder{color:var(--mute);opacity:1}
+#useOther{margin-top:10px}
+#raw{min-height:124px;font-size:19px;line-height:1.75;resize:vertical;field-sizing:content;max-height:60vh}
+.link{min-height:44px;font-weight:600;color:var(--go);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-align:start}
+#hint{color:var(--bad);font-weight:600}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+#opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 18px;padding-block:4px 10px}#opts label{font-size:15px;color:var(--mute)}
+select.box{color:var(--ink);font-size:16px}option{background:var(--bg);color:var(--ink)}
+#go{position:relative;display:grid;place-items:center;width:100%;height:76px;margin-block:12px 6px;border-radius:12px;background:var(--road);color:#fff;overflow:hidden}
+#go::before{content:"";position:absolute;inset:7px 0;border-block:2.5px solid #ffffffb8}
+#go::after,#strip::after{content:"";position:absolute;inset:calc(50% - 2.5px) -56px auto;height:5px;background:repeating-linear-gradient(90deg,#fff 0 30px,#0000 30px 56px)}
+#strip{position:relative;height:34px;margin-top:10px;border-radius:9px;background:var(--road);overflow:hidden}
+#go span{position:relative;z-index:1;padding:4px 26px;background:var(--road);font:800 25px/1.4 var(--big)}
+#go.busy::after,#strip::after{animation:drive .55s linear infinite}@keyframes drive{to{transform:translateX(56px)}}
+html[dir=ltr] :is(#go.busy,#strip)::after{animation-direction:reverse}
+
+/* اختيار المحرك */
+.panel{margin-block:18px;padding:18px clamp(16px,4vw,26px);border-radius:14px;background:var(--soft)}
+.panel h2{font-size:26px}.panel>p{color:var(--mute)}.panel li,.panel .opt{padding-block:16px;border-top:1.5px solid var(--line)}.panel ul{margin-top:14px}
+.btn{min-height:50px;padding:6px 22px;border-radius:11px;font-weight:600;box-shadow:inset 0 0 0 2px var(--ink)}
+.solid{background:var(--sign);color:#fff;box-shadow:none}.btn:hover:not(:disabled){filter:brightness(1.12)}
+.panel li p{margin-top:8px;font-size:16px;line-height:1.7}#keyMsg{color:var(--bad);font-weight:600}.panel ol{counter-reset:n;margin-block:12px}.panel ol li{position:relative;border:0;padding:3px 0;padding-inline-start:30px;counter-increment:n}.panel ol li::before{content:counter(n);position:absolute;inset-inline-start:2px;font-weight:700}
+a{color:var(--go);text-underline-offset:5px}.join{display:flex;gap:8px}.join .box{flex:1}.join .btn{flex:none}
+
+/* الأمر الجديد */
+#out{padding-top:34px;scroll-margin-top:8px}
+#state{min-height:30px;color:var(--mute)}
+.paper{margin-top:10px;padding:6px;border-radius:18px;background:var(--bg);border:3px solid var(--ink)}
+.paper>div,.paper>textarea{display:block;width:100%;padding:16px clamp(14px,3.6vw,26px);border-radius:11px;box-shadow:inset 0 0 0 1px var(--line);line-height:2.05;overflow-wrap:break-word}
+.paper>textarea{border:0;background:none;min-height:320px;resize:vertical;field-sizing:content}
+.paper .gap{height:.6em}.paper .lab{font-weight:700}.paper .li{position:relative;padding-inline-start:20px}.paper .li::before{content:"";position:absolute;inset-inline-start:2px;top:1em;width:9px;height:2.5px;background:var(--go)}
+.tie{white-space:nowrap}
+.blank,mark{max-width:100%;height:33px;padding:0 10px;border:0;border-radius:6px;background:var(--temp);color:#1c1a12;font-weight:600;box-shadow:inset 0 0 0 1.5px #1c1a12}mark{display:inline-block;line-height:33px;white-space:normal}
+.blank::placeholder{color:#1c1a12;opacity:1}.blank.full{background:none;color:var(--go);box-shadow:inset 0 -2.5px var(--go);border-radius:0;padding:0 4px}
+.wait{animation:wait 1.6s ease-in-out infinite}@keyframes wait{50%{opacity:.45}}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-block:14px 26px}.acts a{padding-inline:8px;font-weight:600}
+.vers{display:flex;align-items:center;font-size:15.5px}.vers button{width:44px;height:44px;font-size:25px;line-height:1}
+.alert{margin-top:14px;padding:14px 18px;border-radius:12px;background:var(--soft);border:2px solid var(--bad)}.alert .link{margin-inline-end:18px}
+#adj .chips{margin-bottom:10px}#changes{margin-block:30px 14px}#changes li{position:relative;padding-inline-start:22px;margin-top:6px}#changes li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:11px;height:11px;border-radius:3px;background:var(--go)}
+
+/* السابق والتعليمات */
+.past{margin-top:48px;padding-bottom:60px}#pastBox{margin-bottom:34px}#log{border-top:3px solid var(--ink);margin-top:8px}
+#log li{display:flex;align-items:center;gap:6px;border-bottom:1.5px solid var(--line)}#log .open{flex:1;padding-block:11px;text-align:start;line-height:1.5}#log .open b{display:block;font-weight:600;overflow-wrap:anywhere}#log .open span{font-size:15px;color:var(--mute)}#log .open:hover b{text-decoration:underline;text-underline-offset:5px}
+summary{padding-block:14px;font-weight:600;cursor:pointer}#rules{margin:12px 0 0;white-space:pre-wrap;font:inherit;font-size:16px;overflow-wrap:break-word}
+#toast{position:fixed;z-index:9;inset-inline:16px;bottom:18px;width:fit-content;max-width:calc(100% - 32px);margin-inline:auto;display:flex;align-items:center;gap:16px;min-height:50px;padding:6px 20px;border-radius:11px;background:#17191c;color:#fff;box-shadow:0 0 0 2px #fff}#toast button{font-weight:700;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:480px){.join{flex-wrap:wrap}.join .btn{flex:1 1 auto}.join .box{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div><b data-t="name"></b><p data-t="lead"></p></div>
+ <button type="button" id="ui"></button>
+</header>
+<main>
+<noscript><p>تحتاج هذه الأداة إلى تفعيل JavaScript في متصفحك.</p></noscript>
+<section class="sign" id="sign" aria-labelledby="q"><div>
+ <div class="q"><h1 id="q" data-t="ask"></h1><p class="en" id="q2"></p></div>
+ <div class="ways" id="ways"></div>
+</div></section>
+<div class="stand" id="stand"><button type="button" class="plate" id="unsure" data-t="unsure"></button></div>
+
+<form class="lane" id="form" novalidate hidden>
+ <div class="ask" id="useAsk"><p id="l-use" data-t="whatFor"></p><div class="chips" id="uses" role="group" aria-labelledby="l-use"></div><input class="box" id="useOther" maxlength="80" data-p="otherPh" data-a="whatFor" hidden></div>
+ <div class="ask" id="toolAsk"><p id="l-tool"><span data-t="whichTool"></span> <small data-t="optional"></small></p><div class="chips" id="tools" role="group" aria-labelledby="l-tool"></div></div>
+ <div class="ask"><label for="raw" data-t="rawLabel"></label><textarea class="box" id="raw" rows="3" maxlength="12000"></textarea>
+  <p id="hint" role="alert" hidden></p><button type="button" class="link" id="try" data-t="tryIt"></button></div>
+ <div class="line"><span id="optsLine"></span><button type="button" class="link" id="optsBtn" aria-expanded="false" aria-controls="opts"></button></div>
+ <div id="opts" hidden></div>
+ <button id="go" type="submit"><span id="goText"></span></button>
+ <div class="line" id="engLine"><span id="engText"></span><button type="button" class="link" id="engBtn" data-t="engChange"></button></div>
+</form>
+
+<section class="lane panel" id="engine" aria-labelledby="h-eng" hidden>
+ <h2 id="h-eng" tabindex="-1" data-t="engTitle"></h2><p data-t="engLead"></p>
+ <ul>
+  <li><button type="button" class="btn solid" id="usePuter" data-t="puterBtn"></button><p data-t="puterText"></p></li>
+  <li><button type="button" class="btn" id="showKey" aria-expanded="false" aria-controls="keyBox" data-t="keyBtn"></button><p data-t="keyText"></p>
+   <form id="keyBox" hidden><ol><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" data-t="key1"></a></li><li data-t="key2"></li><li data-t="key3"></li></ol>
+    <div class="join"><input class="box" id="key" type="password" autocomplete="off" spellcheck="false" dir="ltr" data-a="keyLabel" data-p="keyLabel"><button class="btn solid" id="keySave" data-t="keySave"></button></div>
+    <p id="keyMsg" role="alert"></p><p data-t="keyNote"></p></form><button type="button" class="link" id="keyDrop" data-t="keyDrop" hidden></button></li>
+  <li><button type="button" class="btn" id="useQuick" data-t="quickBtn"></button><p data-t="quickText"></p></li>
+ </ul>
+</section>
+
+<section class="lane" id="out" aria-labelledby="h-out" hidden>
+ <div class="line"><h2 id="h-out" data-t="out"></h2><button type="button" class="link" id="stop" data-t="busy" hidden></button></div>
+ <div id="strip" aria-hidden="true" hidden></div><p id="state" role="status"></p>
+ <div class="alert" id="alert" role="alert" hidden></div>
+ <div class="paper" id="paper"><div id="text"></div><textarea id="edit" data-a="hand" hidden></textarea></div>
+ <div id="after">
+  <div class="acts"><button type="button" class="btn solid" id="copy" data-t="copy"></button><a id="open" target="_blank" rel="noopener" hidden></a><button type="button" class="btn" id="share" data-t="share" hidden></button><button type="button" class="btn" id="hand"></button>
+   <span class="vers" id="vers" hidden><button type="button" id="prev" data-a="prev">‹</button><span id="vn"></span><button type="button" id="next" data-a="next">›</button></span></div>
+  <form id="adj" class="ask"><label for="want" data-t="adjust"></label><div class="chips" id="moves"></div><div class="join"><input class="box" id="want" maxlength="600" autocomplete="off" data-p="wantPh"><button class="btn" id="wantGo" data-t="wantGo"></button></div></form>
+  <div id="changes" hidden><h2 data-t="changed"></h2><ul id="chg"></ul></div>
+  <button type="button" class="link" id="fresh" data-t="fresh"></button>
+ </div>
+</section>
+
+<section class="lane past" id="past">
+ <div id="pastBox" hidden><h2 data-t="past"></h2><div class="line"><span data-t="pastNote"></span><button type="button" class="link" id="wipe" data-t="wipe"></button></div><ul id="log"></ul></div>
+ <details><summary data-t="how"></summary><p data-t="howText"></p><button type="button" class="btn" id="copyRules" data-t="copyRules" style="margin-top:12px"></button><pre id="rules"></pre></details>
+</section>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
